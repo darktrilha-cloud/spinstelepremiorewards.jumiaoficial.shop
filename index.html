@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Skillduna — Biblioteca moçambicana de skills reutilizáveis para o Claude. Transforme briefings em propostas, notas em anúncios e dados de vendas em relatórios, com preços em meticais.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23cb5129'%3E%3Cpath d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(30 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(60 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(90 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(120 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(150 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(180 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(210 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(240 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(270 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(300 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3Cpath transform='rotate(330 20 20)' d='M17 1h6l-1 15h-4z'/%3E%3C/g%3E%3C/svg%3E">
+<title>Skillduna — Skills moçambicanas para Claude</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:#faf8f1;color:#22231d;font:16px Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a,button,select{color:inherit;cursor:pointer;text-decoration:none;font:inherit}
+button,select{background:none;border:0;padding:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #c44c27;outline-offset:3px;border-radius:4px}
+header,nav,.row,.brand,.actions,.filters{display:flex;align-items:center;gap:25px}
+header,.row{justify-content:space-between}
+header{height:82px;border-bottom:1px solid #d8d6ca;padding:0 6%;background:#faf8f1}
+.brand{gap:9px;font:bold 26px Arial,Helvetica,sans-serif;letter-spacing:-1.4px}
+.brand svg{width:36px;height:36px;flex-shrink:0}
+nav,header,.filters,.btn,footer{font-size:14px;font-weight:500}
+nav{gap:36px}
+nav a:hover,footer a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:8px;background:#22231d;color:#fff;padding:15px 23px;font-weight:600;transition:background .18s}
+.btn:hover{background:#b34925}
+header .btn{padding:12px 17px;background:#22231d;white-space:nowrap;flex-shrink:0}
+header .btn:hover{background:#b34925}
+.flag{display:inline-block;width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(34,35,29,.12);flex-shrink:0;vertical-align:middle}
+.hero{position:relative;isolation:isolate;padding:72px 6% 84px;overflow:hidden;border-bottom:1px solid #cac7bb}
+.hero canvas{position:absolute;bottom:0;right:0;width:64%;height:100%;object-fit:cover;object-position:right bottom;z-index:-1;pointer-events:none}
+.tag{display:flex;align-items:center;gap:10px;font:bold 11px monospace;letter-spacing:1.5px;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.042em;margin:0}
+h1{font-size:clamp(46px,5.4vw,92px);line-height:1.01;margin:22px 0;max-width:min(620px,48vw)}
+em{color:#c44c27;font-style:italic}
+p{color:#56564e;line-height:1.6;margin:14px 0 23px}
+.hero p{max-width:min(470px,43vw);font-size:18px}
+.actions{gap:26px;font-size:15px}
+.hero .actions a:last-child{border-bottom:1px solid;padding:4px 0}
+.actions span{font-size:20px;line-height:1}
+.hero .actions .btn{background:#c54c25}
+.hero .actions .btn:hover{background:#993a1b}
+section,footer,article{padding:52px 6%}
+h2{font-size:46px}
+.filters{gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid #d4d1c6;padding:9px 17px;border-radius:30px;transition:background .15s,color .15s,border-color .15s}
+.filters .active,.filters button:hover{background:#22231d;color:#fff;border-color:#22231d}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:28px}
+.card{text-align:left;display:flex;flex-direction:column;overflow:hidden;background:#fffef9;border:1px solid #dedbd0;border-radius:15px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(34,35,29,.06)}
+.art{position:relative;display:grid;place-items:center;width:100%;overflow:hidden;aspect-ratio:2/1}
+.art svg{height:100%;width:100%;position:absolute}
+.art small,.art b{position:absolute;top:15px;left:15px;background:#fffaf0df;border-radius:30px;font:12px Arial,Helvetica,sans-serif;padding:6px 11px;font-weight:600}
+.art b{left:auto;right:15px;font-size:18px;padding:4px 9px;font-weight:400}
+.body{padding:23px;display:flex;flex-direction:column;flex:1;width:100%}
+h3{font-size:29px}
+.body p{font-size:15px;flex:1}
+.body .row{border-top:1px solid #dedbd0;padding-top:16px;font-size:14px}
+.body strong{font-size:20px}
+#como-funciona,footer{background:#efede3}
+#como-funciona h3{font-size:26px}
+#como-funciona .grid p{margin-bottom:0}
+details{padding:20px 0;border-bottom:1px solid #d7d4c8}
+summary{cursor:pointer;font-size:18px;font-weight:500}
+details p{margin-bottom:4px;max-width:740px}
+footer{display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid #d8d6ca}
+footer p{width:100%;margin:6px 0 0;font-size:13px}
+dialog{background:#faf8f1;color:inherit;border:1px solid #d8d6ca;padding:32px;width:min(92%,480px);border-radius:18px;box-shadow:0 24px 60px rgba(24,24,18,.28)}
+dialog::backdrop{background:#18181299}
+dialog h2,article h2{font-size:38px;margin:20px 0 14px}
+dialog .btn{width:100%;margin-top:6px}
+dialog .row button{font-size:28px;line-height:1;padding:0 4px}
+dialog .quote{background:#efede3;border-left:3px solid #c44c27;padding:12px 15px;border-radius:0 8px 8px 0;color:#22231d;font-size:15px;margin:10px 0 18px}
+dialog .meta{border-top:1px solid #dedbd0;border-bottom:1px solid #dedbd0;padding:14px 0;font-size:14px;margin-bottom:10px}
+article{max-width:820px;margin:auto;min-height:70vh}
+article a,dialog a,details a{text-decoration:underline;text-underline-offset:3px}
+article h3{font-size:24px;margin-top:30px}
+article p{margin-top:7px}
+article .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.currency{font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+@media(max-width:950px){
+  nav{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  #loja>.row{align-items:start;flex-direction:column;gap:16px}
+  .hero canvas{width:54%;height:82%}
+  h1{max-width:72vw}
+}
+@media(max-width:700px){
+  header{height:68px;padding:0 5%;gap:12px}
+  .brand{font-size:22px}
+  .brand svg{width:30px;height:30px}
+  header .actions{gap:10px}
+  header .btn{font-size:13px;padding:10px 13px}
+  .hero{padding:38px 5% 58vw}
+  .hero canvas{width:100%;height:58vw}
+  .hero p{max-width:100%;font-size:16px}
+  h1{font-size:clamp(34px,9.4vw,54px);max-width:100%}
+  .grid{grid-template-columns:1fr}
+  section,footer,article{padding:36px 5%}
+  .filters button{font-size:12px;padding:8px 12px}
+  h2{font-size:36px}
+  .actions{gap:16px;font-size:14px;flex-wrap:wrap}
+  .actions .btn{padding:13px 16px}
+  .tag{font-size:10px;letter-spacing:1.2px}
+  header .currency{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#topo" onclick="navigateHome(event)"><svg viewBox="0 0 40 40" id="logo" aria-hidden="true"></svg>Skillduna</a>
+  <nav>
+    <a href="#loja" onclick="goSection(event,'loja')">Explorar skills</a>
+    <a href="#como-funciona" onclick="goSection(event,'como-funciona')">Como funciona</a>
+    <a href="#faq" onclick="goSection(event,'faq')">Perguntas frequentes</a>
+  </nav>
+  <div class="actions">
+    <span class="currency"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.2" fill="#007168"/><rect y="6.2" width="30" height=".9" fill="#fff"/><rect y="7.1" width="30" height="5.8" fill="#111"/><rect y="12.9" width="30" height=".9" fill="#fff"/><rect y="13.8" width="30" height="6.2" fill="#FCE100"/><polygon points="0,0 13.5,10 0,20" fill="#D21034"/><polygon points="4.2,7.1 4.9,9.2 7.1,9.2 5.3,10.5 6,12.6 4.2,11.3 2.4,12.6 3.1,10.5 1.3,9.2 3.5,9.2" fill="#FCE100"/></svg>MZN</span>
+    <a class="btn" href="#loja" onclick="goSection(event,'loja')">Ver skills ↗</a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <canvas id="scene" width="1600" height="920" aria-label="Ilustração a tinta das dunas costeiras de Moçambique com um embondeiro e dois barcos à vela ao pôr do sol"></canvas>
+    <div class="tag"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.2" fill="#007168"/><rect y="6.2" width="30" height=".9" fill="#fff"/><rect y="7.1" width="30" height="5.8" fill="#111"/><rect y="12.9" width="30" height=".9" fill="#fff"/><rect y="13.8" width="30" height="6.2" fill="#FCE100"/><polygon points="0,0 13.5,10 0,20" fill="#D21034"/><polygon points="4.2,7.1 4.9,9.2 7.1,9.2 5.3,10.5 6,12.6 4.2,11.3 2.4,12.6 3.1,10.5 1.3,9.2 3.5,9.2" fill="#FCE100"/></svg>Biblioteca moçambicana de skills</div>
+    <h1>Skills para Claude.<br><em>Feitas para Moçambique.</em></h1>
+    <p>Transforme briefings em propostas, notas de produto em anúncios e dados de vendas em relatórios com skills reutilizáveis para o Claude.</p>
+    <div class="actions">
+      <a class="btn" href="#loja">Explorar skills <span>↓</span></a>
+      <a href="#como-funciona">Como funciona</a>
+    </div>
+  </div>
+
+  <section id="loja">
+    <div class="row">
+      <h2>Biblioteca de skills</h2>
+      <div class="filters" role="group" aria-label="Filtrar por categoria"></div>
+    </div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Como funciona</h2>
+    <div class="grid">
+      <div>
+        <h3>01 &nbsp; Escolha uma skill</h3>
+        <p>Veja o exemplo de utilização e o preço em meticais. A biblioteca está em pré-lançamento enquanto ligamos os pagamentos locais.</p>
+      </div>
+      <div>
+        <h3>02 &nbsp; Adicione ao Claude</h3>
+        <p>Assim que as vendas abrirem, carregue o ficheiro ZIP da skill nas definições de Skills do Claude e ative-a numa conta compatível.</p>
+      </div>
+      <div>
+        <h3>03 &nbsp; Inicie uma conversa</h3>
+        <p>Use o pedido de exemplo com o seu próprio briefing. Reveja o rascunho, confirme os detalhes e ajuste o tom ao seu público.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>O que é uma skill?</summary>
+      <p>É um conjunto reutilizável de instruções que orienta o Claude na execução de uma tarefa específica. Cada item corresponde a uma skill digital, acompanhada de um exemplo prático de pedido.</p>
+    </details>
+    <details>
+      <summary>A subscrição do Claude está incluída?</summary>
+      <p>Não. Precisa da sua própria conta com suporte a skills personalizadas ativado. Consulte o <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">guia de configuração do Claude</a> antes de comprar.</p>
+    </details>
+    <details>
+      <summary>Posso pagar em meticais (M-Pesa, e-Mola ou cartão)?</summary>
+      <p>Os preços são apresentados em meticais (MZN), com pagamento único por skill previsto. A integração com M-Pesa, e-Mola e cartões bancários está em preparação. Ainda não existem encomendas, descargas nem cobranças ativas.</p>
+    </details>
+    <details>
+      <summary>Posso usar o resultado para clientes?</summary>
+      <p>A licença prevista permite utilização comercial dos resultados revistos em projetos de clientes. Não é permitido redistribuir os ficheiros da skill. Consulte os <a href="#/licenca">termos da licença</a>.</p>
+    </details>
+  </section>
+</main>
+
+<article id="page" hidden></article>
+<footer></footer>
+
+<dialog id="modal" aria-label="Detalhes da skill">
+  <div class="row">
+    <div class="tag">Skillduna / Pré-lançamento</div>
+    <button aria-label="Fechar" onclick="modal.close()">×</button>
+  </div>
+  <div id="info"></div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s)
+const modal = $('#modal')
+
+// Logótipo radial (12 raios em terracota)
+const logo = $('#logo')
+for (let i = 0; i < 12; i++) {
+  logo.innerHTML += `<path transform="rotate(${30 * i} 20 20)" d="M17 1h6l-1 15h-4z" fill="#cb5129"/>`
+}
+
+// Catálogo adaptado para Moçambique (preços em MZN / MT)
+const data = [
+  [
+    'Estúdio de Anúncios',
+    'Marketing',
+    '690',
+    'Transforme um briefing de produto em três ângulos de anúncio, títulos e chamadas para ação.',
+    'Escreva três anúncios de Instagram para uma promoção de fim de semana de 1 500 MT numa escola de mergulho em Tofo, Inhambane.',
+    '#f6966e'
+  ],
+  [
+    'Criador de Propostas',
+    'Negócios',
+    '890',
+    'Redija uma proposta comercial com entregáveis, prazos e orçamento detalhado em meticais.',
+    'Prepare uma proposta de 35 000 MT para criação do website de um lodge na Ponta do Ouro.',
+    '#b9b1ed'
+  ],
+  [
+    'Analista de Vendas',
+    'Dados',
+    '1 090',
+    'Resuma as vendas semanais, compare produtos e sinalize variações invulgares na faturação.',
+    'Compare estas duas semanas de vendas da loja por filial (Maputo e Matola) e mostre as variações em MT.',
+    '#a4c7a2'
+  ],
+  [
+    'Planeador de Conteúdo',
+    'Marketing',
+    '650',
+    'Planeie um mês de publicações para redes sociais com base nas suas ofertas, público e calendário.',
+    'Planeie quatro semanas de publicações para uma padaria artesanal na Polana a lançar um novo menu.',
+    '#efcc71'
+  ],
+  [
+    'Resumo de Reuniões',
+    'Negócios',
+    '550',
+    'Converta notas rápidas em decisões, questões em aberto e lista de ações com responsáveis.',
+    'Resuma a reunião da nossa equipa da Beira e destaque as tarefas que ainda não têm prazo definido.',
+    '#9ccad7'
+  ],
+  [
+    'Limpeza de CSV',
+    'Dados',
+    '790',
+    'Detete duplicados, datas inconsistentes e valores em falta em exportações de folhas de cálculo.',
+    'Verifique esta lista de stock em Nampula para encontrar códigos SKU repetidos e custos unitários em falta.',
+    '#f0b5c1'
+  ]
+]
+
+function art(i) {
+  let s = ''
+  for (let j = 0; j < 26; j++) {
+    const a = j * 7
+    s += [
+      `<ellipse rx="88" ry="32" transform="rotate(${a}) translate(19 0)"/>`,
+      `<rect x="-65" y="-65" width="130" height="130" transform="rotate(${j * 3.6}) scale(${1 - j * .029})"/>`,
+      `<ellipse rx="${85 - j * 1.4}" ry="34" transform="translate(0 ${j * 4 - 50}) rotate(-22)"/>`,
+      `<circle r="${90 - j * 3}" cx="${j * 1.7}"/>`,
+      `<path d="M-90 ${j * 4 - 65}q45 -80 90 0t90 0"/>`,
+      `<ellipse rx="40" ry="83" transform="rotate(${a})"/>`
+    ][i]
+  }
+  return '<svg viewBox="-200 -105 400 210" aria-hidden="true"><g fill="none" stroke="#23241f" stroke-width="2">' + s + '</g></svg>'
+}
+
+function show(f) {
+  const cats = ['Todas as skills', 'Marketing', 'Negócios', 'Dados']
+  $('.filters').innerHTML = cats
+    .map(x => `<button class="${f === x ? 'active' : ''}" aria-pressed="${f === x}" onclick="show('${x}')">${x}</button>`)
+    .join('')
+  $('#cards').innerHTML = data
+    .map(([n, c, p, d, e, b], i) =>
+      f !== c && f !== 'Todas as skills'
+        ? ''
+        : `<button class="card" onclick="buy(${i})">
+            <div class="art" style="background:${b}">${art(i)}<small>${c}</small><b aria-hidden="true">↗</b></div>
+            <div class="body">
+              <h3>${n}</h3>
+              <p>${d}</p>
+              <div class="row"><strong>${p} MT</strong>Ver skill →</div>
+            </div>
+          </button>`
+    )
+    .join('')
+}
+
+function buy(i) {
+  const [n, c, p, d, e] = data[i]
+  $('#info').innerHTML = `
+    <h2>${n}</h2>
+    <p>${d}</p>
+    <strong>Exemplo de pedido</strong>
+    <p class="quote">“${e}”</p>
+    <div class="row meta"><span>1 ficheiro ZIP · Um utilizador</span><b>${p} MT (MZN)</b></div>
+    <p style="font-size:14px">Pré-lançamento · Os pagamentos ainda não estão ativos. <a href="#/termos" onclick="modal.close()">Termos</a> e <a href="#/reembolsos" onclick="modal.close()">reembolsos</a>.</p>
+    <button class="btn" onclick="fail()">Pagar ${p} MT →</button>
+  `
+  modal.showModal()
+}
+
+function fail() {
+  $('#info').innerHTML = `
+    <div role="alert">
+      <h2>Pagamento indisponível</h2>
+      <p>A integração dos meios de pagamento (M-Pesa, e-Mola e cartões) ainda está em curso. Não foi efetuada qualquer cobrança nem criada nenhuma encomenda. Volte a tentar após o lançamento.</p>
+    </div>
+    <button class="btn" onclick="modal.close()">Voltar às skills</button>
+  `
+  $('#info button').focus()
+}
+
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.close()
+})
+
+// Páginas legais e informativas adaptadas ao contexto moçambicano
+const pages = {
+  termos: [
+    'Termos de uso',
+    'Pré-visualização da loja',
+    'A Skillduna é um catálogo independente para utilizadores em Moçambique. Os preços indicados são de pagamento único em meticais (MZN). O checkout encontra-se offline. Clicar em Pagar não cria qualquer contrato, subscrição ou encomenda.',
+    'Utilização do site',
+    'Navegue para fins lícitos. Não copie os conteúdos do catálogo para revenda, não interfira com o funcionamento do site e não se faça passar por representante da Skillduna. É necessária uma conta própria no Claude.',
+    'Alterações e direitos',
+    'Os preços e descrições podem mudar antes do lançamento. Os dados completos do fornecedor e as condições finais de venda serão publicados antes da abertura de pagamentos. Nada aqui exclui direitos obrigatórios previstos na Lei de Defesa do Consumidor de Moçambique (Lei n.º 22/2009).'
+  ],
+  privacidade: [
+    'Política de privacidade',
+    'Dados e finalidade',
+    'O alojamento pode processar endereços IP, informações do navegador, caminhos pedidos e data/hora para disponibilizar as páginas, prevenir abusos e diagnosticar falhas. O processamento técnico pode ocorrer fora de Moçambique.',
+    'As suas escolhas',
+    'Não existem contas de utilizador, formulários de pagamento, rastreadores publicitários nem listas de marketing. Esta pré-visualização não inclui formulários de contacto nem recolha de e-mails.',
+    'Direitos e pedidos',
+    'O nosso <a href="#/contacto">canal de suporte</a> ainda está em preparação. Assim que estiver ativo, poderá utilizá-lo para solicitar acesso, retificação ou eliminação de dados pessoais, nos termos da legislação moçambicana aplicável sobre transações eletrónicas e proteção de dados. Poderemos necessitar de confirmar a sua identidade.'
+  ],
+  cookies: [
+    'Política de cookies',
+    'Definições atuais',
+    'Esta loja não define cookies de publicidade, análise ou preferências. Os filtros e seleções de consulta permanecem apenas na memória da página e são repostos ao recarregar. A infraestrutura de alojamento pode usar cookies técnicos para segurança.',
+    'Controlo',
+    'Pode inspecionar, limpar ou bloquear cookies nas definições do seu navegador. Sites externos como o Claude aplicam as suas próprias políticas quando segue uma ligação.'
+  ],
+  reembolsos: [
+    'Reembolsos e cancelamentos',
+    'Antes do lançamento',
+    'Nenhum valor é cobrado e nenhuma encomenda é criada. Feche a janela de pré-visualização para cancelar. Não existe faturação recorrente.',
+    'Cobranças inesperadas',
+    'Se identificar uma cobrança com a descrição Skillduna no seu extrato bancário, M-Pesa ou e-Mola, contacte diretamente o seu banco ou operadora. Nunca partilhe números de cartão, códigos OTP ou PINs.',
+    'Após o lançamento',
+    'Antes da abertura de pagamentos será publicada uma política completa de vendas e devoluções cobrindo cancelamentos, ficheiros com defeito, pagamentos duplicados e direitos do consumidor.'
+  ],
+  pagamentos: [
+    'Pagamentos e entrega',
+    'Estado dos pagamentos',
+    'O gateway de pagamentos ainda não está ligado. Não aceitamos transferências bancárias, NIB, M-Pesa, e-Mola nem pagamentos por e-mail. Nenhum dado financeiro é solicitado nesta página.',
+    'Meios previstos',
+    'No lançamento está prevista a integração de carteiras móveis moçambicanas (M-Pesa, e-Mola e mKesh) bem como cartões Visa e Mastercard.',
+    'Formato digital',
+    'Cada produto previsto é um ficheiro ZIP que contém a pasta da skill com o respetivo ficheiro SKILL.md. Não há envios físicos. As descargas estão desativadas durante a pré-visualização.'
+  ],
+  licenca: [
+    'Licença da skill',
+    'Âmbito previsto',
+    'Cada compra cobrirá um único utilizador, incluindo adaptações internas e uso comercial dos resultados em projetos de clientes. Navegar na pré-visualização não concede qualquer licença. Os direitos de terceiros continuam a aplicar-se.',
+    'Restrições',
+    'Não é permitido vender, sublicenciar, partilhar ou distribuir publicamente os ficheiros da skill ou cópias modificadas. Reveja sempre os resultados antes de publicar e forneça apenas dados que esteja autorizado a partilhar.'
+  ],
+  'aviso-ia': [
+    'Aviso de IA',
+    'Produtos independentes',
+    'A Skillduna é independente e não é afiliada, patrocinada nem endossada pela Anthropic. O Claude pertence à Anthropic. As funcionalidades e requisitos de conta podem sofrer alterações.',
+    'Revisão obrigatória',
+    'Os modelos de IA podem gerar informações ou cálculos imprecisos. Confirme sempre números, preços, afirmações e permissões antes de publicar. Não são garantidos resultados comerciais ou de vendas.'
+  ],
+  contacto: [
+    'Contacto e suporte',
+    'Pedidos de informação',
+    'Antes do lançamento será publicado um endereço de e-mail dedicado para questões sobre o catálogo, acessibilidade e privacidade. Esta pré-visualização não aceita mensagens de suporte. Consulte as <a href="#faq" onclick="goSection(event,\'faq\')">perguntas frequentes</a> para ajuda.',
+    'Estado de pré-lançamento',
+    'As vendas permanecem encerradas enquanto decorre a integração dos pagamentos locais e a publicação dos dados completos do fornecedor.'
+  ]
+}
+
+$('footer').innerHTML =
+  Object.entries(pages)
+    .map(([k, v]) => `<a href="#/${k}">${v[0]}</a>`)
+    .join('') +
+  '<p>© 2026 Skillduna · Skills independentes para o Claude em Moçambique. Sem afiliação com a Anthropic.</p>'
+
+function renderRoute() {
+  const hash = location.hash
+  const match = hash.startsWith('#/') ? hash.slice(2).split('?')[0] : ''
+  const page = pages[match]
+  if (page) {
+    $('#topo').hidden = true
+    $('#page').hidden = false
+    document.title = `${page[0]} | Skillduna`
+    $('#page').innerHTML =
+      `<a class="back" href="#topo" onclick="navigateHome(event)">← Voltar à loja</a>` +
+      `<h2>${page[0]}</h2>` +
+      `<div class="tag">Atualizado em dezembro de 2026</div>` +
+      page.slice(1).map((x, i) => (i % 2 ? `<p>${x}</p>` : `<h3>${x}</h3>`)).join('')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    return true
+  }
+  $('#page').hidden = true
+  $('#topo').hidden = false
+  document.title = 'Skillduna — Skills moçambicanas para Claude'
+  return false
+}
+
+function navigateHome(e) {
+  e.preventDefault()
+  if (location.hash.startsWith('#/')) {
+    history.pushState(null, '', '#topo')
+    renderRoute()
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+function goSection(e, id) {
+  e.preventDefault()
+  if (location.hash.startsWith('#/')) {
+    history.pushState(null, '', '#' + id)
+    renderRoute()
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    })
+  } else {
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    history.replaceState(null, '', '#' + id)
+  }
+}
+
+window.addEventListener('hashchange', renderRoute)
+show('Todas as skills')
+renderRoute()
+</script>
+
+<script>
+// Ilustração procedural a tinta: costa de Moçambique (dunas, Oceano Índico, dhow e embondeiro) ao pôr do sol
+(function drawMozambiqueScene() {
+  const canvas = document.getElementById('scene')
+  if (!canvas) return
+  const g = canvas.getContext('2d')
+  const ink = '#282c24'
+  const paper = '#faf8f1'
+  let seed = 88
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const line = (x, y, X, Y, w = 1, c = ink) => {
+    g.strokeStyle = c
+    g.lineWidth = w
+    g.beginPath()
+    g.moveTo(x, y)
+    g.lineTo(X, Y)
+    g.stroke()
+  }
+
+  // Sol terracota com textura pontilhada/gravada
+  const sunX = 1040, sunY = 345, sunR = 205
+  g.fillStyle = '#ed7042'
+  g.beginPath()
+  g.arc(sunX, sunY, sunR, 0, Math.PI * 2)
+  g.fill()
+  for (let i = 0; i < 8200; i++) {
+    const x = rnd() * (sunR * 2) - sunR
+    const y = rnd() * (sunR * 2) - sunR
+    if (x * x + y * y < (sunR - 3) * (sunR - 3)) {
+      line(sunX + x, sunY + y, sunX + x + 2, sunY + y, 1, '#ffedca66')
+    }
+  }
+
+  // Aves marinhas em voo
+  for (const [x, y, s] of [
+    [520, 295, 1],
+    [605, 240, 0.85],
+    [695, 278, 0.72],
+    [1315, 178, 1.05],
+    [1405, 212, 0.8]
+  ]) {
+    g.save()
+    g.translate(x, y)
+    g.scale(s, s)
+    g.beginPath()
+    g.moveTo(-28, -8)
+    g.quadraticCurveTo(-5, -5, 0, 9)
+    g.quadraticCurveTo(8, -9, 32, -14)
+    g.quadraticCurveTo(8, -12, 0, 0)
+    g.fillStyle = ink
+    g.fill()
+    g.restore()
+  }
+
+  // Horizonte e ilha/cabo distante atrás do mar (antes da máscara do oceano)
+  const waterY = 535
+  g.beginPath()
+  g.moveTo(960, waterY)
+  g.quadraticCurveTo(1160, 492, 1330, 474)
+  g.quadraticCurveTo(1470, 462, 1600, 488)
+  g.lineTo(1600, waterY)
+  g.closePath()
+  g.fillStyle = paper
+  g.fill()
+  g.strokeStyle = ink
+  g.lineWidth = 1.6
+  g.stroke()
+  g.save()
+  g.clip()
+  for (let x = 960; x <= 1600; x += 5) {
+    line(x, waterY - 75, x - 18, waterY + 5, 0.9, '#282c2455')
+  }
+  g.restore()
+
+  // Máscara limpa do Oceano Índico (corta suavemente a base do sol no horizonte)
+  g.fillStyle = paper
+  g.fillRect(0, waterY, 1600, 920 - waterY)
+  line(40, waterY, 1600, waterY, 1.5, ink)
+  for (let row = 0; row < 48; row++) {
+    const y = waterY + 8 + row * 4.5
+    const spread = 60 + row * 7.5
+    const segs = 2 + Math.floor(rnd() * 4)
+    for (let k = 0; k < segs; k++) {
+      const cx = sunX + (rnd() - 0.5) * spread * 1.6
+      const len = 18 + rnd() * (34 + row * 0.9)
+      line(cx - len / 2, y, cx + len / 2, y, 1.1 + rnd() * 0.7, row < 20 && Math.abs(cx - sunX) < 120 ? '#ed7042cc' : '#282c2466')
+    }
+  }
+
+  // Barco tradicional à vela (dhow moçambicano) no horizonte
+  function drawDhow(bx, by, scale) {
+    g.save()
+    g.translate(bx, by)
+    g.scale(scale, scale)
+    // Casco
+    g.fillStyle = ink
+    g.beginPath()
+    g.moveTo(-54, 0)
+    g.quadraticCurveTo(-20, 18, 46, 12)
+    g.lineTo(66, -12)
+    g.quadraticCurveTo(22, -4, -38, -2)
+    g.closePath()
+    g.fill()
+    // Mastro inclinado
+    line(-4, -2, 8, -92, 3.2, ink)
+    // Vela latina enfunada
+    g.fillStyle = '#faf8f1'
+    g.strokeStyle = ink
+    g.lineWidth = 2.2
+    g.beginPath()
+    g.moveTo(46, -108) // ponta superior da antena
+    g.quadraticCurveTo(-28, -56, -42, -10) // barriga da vela
+    g.quadraticCurveTo(2, -16, 18, -12)
+    g.quadraticCurveTo(28, -58, 46, -108)
+    g.closePath()
+    g.fill()
+    g.stroke()
+    // Antena / verga diagonal
+    line(-42, -10, 48, -110, 2.4, ink)
+    // Hachuras suaves na vela
+    for (let k = 0; k < 10; k++) {
+      const t = 0.15 + k * 0.075
+      line(46 - t * 88, -108 + t * 98, 18 - t * 34, -12 - (1 - t) * 76, 0.8, '#282c2455')
+    }
+    g.restore()
+  }
+  drawDhow(810, 566, 0.92)
+  drawDhow(635, 550, 0.5)
+
+  // Dunas costeiras desenhadas em hachura de tinta (inspiradas em Bazaruto / Tofo)
+  function ridge(points, density, slant) {
+    const h = []
+    let j = 1, v = 0
+    for (let x = points[0]; x <= 1600; x++) {
+      if (x > points[j + 1]) j += 2
+      v = v * 0.9 + rnd() * 5 - 2.5
+      h[x] =
+        points[j] +
+        ((points[j + 2] - points[j]) * (x - points[j - 1])) /
+          (points[j + 1] - points[j - 1]) +
+        v +
+        4 * Math.sin(x * 0.055) +
+        2.5 * Math.cos(x * 0.12)
+    }
+    g.beginPath()
+    g.moveTo(points[0], 930)
+    for (let x = points[0]; x <= 1600; x++) g.lineTo(x, h[x])
+    g.lineTo(1600, 930)
+    g.closePath()
+    g.fillStyle = paper
+    g.fill()
+    g.strokeStyle = ink
+    g.lineWidth = 2
+    g.stroke()
+    g.save()
+    g.clip()
+    for (let x = points[0]; x <= 1600; x++) {
+      const y = h[x]
+      const a = slant + 0.14 * Math.sin(x * 0.04)
+      const w =
+        density *
+        (0.5 + 0.25 * Math.sin(x * 0.032) + 0.18 * Math.cos(x * 0.11) + 0.28 * rnd())
+      for (let k = 0; k < 7; k++) {
+        const t = rnd() * 440
+        line(x + t * a, y + t, x + (t + 20) * a, y + t + 18 + rnd() * 48, w)
+      }
+    }
+    g.restore()
+  }
+
+  // Duna média em onda contínua
+  ridge([0, 935, 220, 860, 420, 770, 620, 688, 820, 650, 1040, 690, 1260, 640, 1440, 585, 1600, 572], 1.9, 0.72)
+  // Duna próxima
+  ridge([0, 940, 320, 895, 560, 800, 820, 760, 1080, 785, 1320, 705, 1600, 642], 2.7, -1.15)
+  // Crista costeira em primeiro plano
+  ridge([0, 950, 460, 912, 740, 855, 980, 820, 1240, 768, 1600, 700], 3.8, 0.9)
+
+  // Silhueta icónica de embondeiro (baobá) sobre a duna à direita
+  function drawBaobab(bx, by, scale) {
+    g.save()
+    g.translate(bx, by)
+    g.scale(scale, scale)
+    g.fillStyle = ink
+    // Tronco largo característico do embondeiro
+    g.beginPath()
+    g.moveTo(-46, 20)
+    g.quadraticCurveTo(-34, -55, -28, -125)
+    g.quadraticCurveTo(-24, -155, -14, -168)
+    g.lineTo(14, -168)
+    g.quadraticCurveTo(24, -150, 30, -118)
+    g.quadraticCurveTo(38, -55, 52, 20)
+    g.closePath()
+    g.fill()
+
+    // Ramos esculpidos
+    g.lineCap = 'round'
+    const branches = [
+      [-12, -160, -78, -205, -118, -212, 16],
+      [-64, -196, -88, -238, -108, -250, 9],
+      [-10, -165, -36, -232, -52, -264, 13],
+      [-28, -216, -6, -258, 12, -278, 8],
+      [6, -164, 34, -228, 66, -258, 13],
+      [34, -218, 22, -255, 34, -276, 8],
+      [14, -156, 78, -198, 122, -204, 15],
+      [62, -190, 96, -226, 122, -232, 9]
+    ]
+    for (const [x1, y1, cx, cy, x2, y2, w] of branches) {
+      g.strokeStyle = ink
+      g.lineWidth = w
+      g.beginPath()
+      g.moveTo(x1, y1)
+      g.quadraticCurveTo(cx, cy, x2, y2)
+      g.stroke()
+    }
+    // Textura pontilhada de folhagem seca/densa no topo
+    for (let i = 0; i < 420; i++) {
+      const rx = (rnd() - 0.5) * 265
+      const ry = -238 + (rnd() - 0.5) * 76
+      if ((rx * rx) / (135 * 135) + ((ry + 238) * (ry + 238)) / (42 * 42) < 1) {
+        g.beginPath()
+        g.arc(rx, ry, 2.2 + rnd() * 4.5, 0, Math.PI * 2)
+        g.fill()
+      }
+    }
+    g.restore()
+  }
+  drawBaobab(1395, 760, 0.96)
+
+  // Vegetação costeira e capim das dunas em primeiro plano
+  for (let i = 0; i < 95; i++) {
+    const x = 660 + rnd() * 980
+    const y = 955 - (x - 660) * 0.24
+    const r = 18 + rnd() * 64
+    for (let k = 0; k < 20; k++) {
+      const a = rnd() * Math.PI
+      line(x, y, x + Math.cos(a) * r, y - Math.sin(a) * r * rnd(), 2.6)
+    }
+  }
+})()
+</script>
+</body>
+</html>
